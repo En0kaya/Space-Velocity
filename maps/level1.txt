@@ -1,0 +1,10 @@
+# maps/level1.txt
+length 2000
+color_ground 226 226 210
+color_lines 109 83 57
+color_sky 17 128 198
+color_environment1 226 226 210
+color_environment2 0 0 0
+color_ring 17 128 255
+wall -3.4 -3.5 500 10 10 10 1
+ring 3.4 -3.5 700 10 10 10 1

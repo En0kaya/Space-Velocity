@@ -1,0 +1,9 @@
+# maps/level2.txt
+length 750
+color_ground 226 100 210
+color_lines 109 0 57
+color_sky 17 100 10
+color_environment1 0 0 0
+color_environment2 0 0 0
+color_ring 60 60 150
+ring -3.4 -3.5 500 10 10 10 1
