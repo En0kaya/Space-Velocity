@@ -1,9 +1,20 @@
-# maps/level2.txt
-length 750
-color_ground 226 100 210
-color_lines 109 0 57
-color_sky 17 100 10
-color_environment1 0 0 0
+# map generee par map_editor
+length 1000
+color_ground 244 209 179
+color_lines 153 91 30
+color_sky 107 61 196
+color_environment1 247 215 169
 color_environment2 0 0 0
-color_ring 60 60 150
-ring -3.4 -3.5 500 10 10 10 1
+color_ring 0 118 255
+
+ring 0 4 141 13 19 1 none
+wall -4 0 243 8 4 1 none
+wall 3 0 350 8 4 1 none
+ring -3.25 0 452 6.75 8 0.5 none
+wall 0.25 0 540 14.25 5 1 none
+ring 3.5 0 612 6.75 8 0.5 none
+wall 0 3 704 13 3 1 none
+wall 0 0 756 13 3 1 none
+ring 0 0 811 13 3 1 none
+wall 0 3 860 13 3 1 none
+wall 0 0 902 13 3 1 none

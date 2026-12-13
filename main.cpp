@@ -5,12 +5,14 @@
 #include "inventory.h"
 #include "mapselector.h"
 #include "save_system.h"
+#include "audio.h"
 
 int main() {
-    SetConfigFlags(FLAG_VSYNC_HINT);
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_BORDERLESS_WINDOWED_MODE);
     InitWindow(0, 0, "Space Velocity");
+    InitAudioDevice();
     LoadGameAssets();
+    LoadAudio();
     SetTargetFPS(120);
 
     Scene currentScene = MENU;
@@ -20,9 +22,10 @@ int main() {
     InitMapSelector();
     SetupGame();
 
-
     while (!WindowShouldClose()) {
         float dt = GetFrameTime();
+
+        UpdateAudio(currentScene);
 
         switch (currentScene) {
             case MENU:
@@ -32,18 +35,22 @@ int main() {
             case GAME:
                 UpdateAndDrawGame(currentScene, dt);
                 break;
-                
+
             case INVENTORY:
                 UpdateAndDrawInv(currentScene);
                 break;
-            
+
             case MAPSELECTOR:
                 UpdateAndDrawMapSelector(currentScene);
                 break;
         }
-        if (IsKeyDown(KEY_F11)) ToggleBorderlessWindowed();
+
+        if (IsKeyPressed(KEY_F11)) ToggleBorderlessWindowed();
     }
+
+    UnloadAudio();
     UnloadGameAssets();
+    CloseAudioDevice();
     CloseWindow();
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "save_system.h"
+#include <cstring>
 
 SaveData currentSave = { 100.0f, 50.0f, 20.0f, "maps/level1.txt"};
 const char *saveFileName = "savegame.dat";

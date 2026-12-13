@@ -29,13 +29,16 @@ bool LoadMap(const std::string& path, MapData& out) {
                 if (cmd == "color_ground")            out.ground = c;
                 else if (cmd == "color_lines")        out.lines = c;
                 else if (cmd == "color_sky")          out.sky = c;
-                else if (cmd == "color_environment1") out.environment1 = { (unsigned char)r, (unsigned char)g, (unsigned char)b, 240 };
+                else if (cmd == "color_environment1") out.environment1 = { (unsigned char)r, (unsigned char)g, (unsigned char)b, 248 };
                 else if (cmd == "color_environment2") out.environment2 = c;
                 else if (cmd == "color_ring") out.ring = { (unsigned char)r, (unsigned char)g, (unsigned char)b, 150 };;
             }
-        } else if (cmd == "ring" || cmd == "wall") {
+        } else if (cmd == "ring" || cmd == "wall" || cmd == "model") {
             MapObject o;
-            o.type = (cmd == "ring") ? RING : WALL;
+            if (cmd == "wall")      o.type=WALL;
+            else if (cmd == "ring") o.type=RING;
+            else if (cmd == "model") o.type=MODEL;
+            // o.type = (cmd == "ring") ? RING : WALL;
             o.used = false;
             ss >> o.x >> o.y >> o.z >> o.w >> o.h >> o.d >> o.model;
             if (!ss.fail()) {

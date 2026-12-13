@@ -3,11 +3,12 @@
 #include <string>
 #include <vector>
 
-enum ObjType { RING, WALL };
+enum ObjType { RING, WALL, MODEL };
 
 struct MapObject {
     ObjType type;
-    float z, x, y, w, h, d, model;
+    float z, x, y, w, h, d;
+    std::string model;;
     bool used;
 };
 
@@ -22,4 +23,5 @@ struct MapData {
     Color ring  = { 220, 141, 50, 150 };
     std::vector<MapObject> objects;
 };
+
 bool LoadMap(const std::string& path, MapData& out);

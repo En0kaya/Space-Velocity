@@ -41,16 +41,16 @@ void UpdateAndDrawMapSelector(Scene& currentScene) {
         ClearBackground(RAYWHITE);
         
         DrawText("Choose a map", 100, 150, 50, BLACK);
-        DrawText("Put custom map directories under", 100, 230, 25, DARKGRAY);
+        DrawText("Press ENTER to play", 100, 230, 25, DARKGRAY);
         
-        button(Vector2 {110.0f,790.0f}, Vector2 {120.0f,50.0f}, GRAY, "level1", "maps/level1.txt","The first level :\n\ndifficulty : 1/10\nDescription : a simple race made to discover RIFT and wall");
+        button(Vector2 {110.0f,790.0f}, Vector2 {120.0f,50.0f}, GRAY, "level1", "maps/level1.txt","The first level :\n\ndifficulty : 1/10\nDescription : a simple race made to discover wall");
         button(Vector2 {250.0f,790.0f}, Vector2 {120.0f,50.0f}, GRAY, "level2", "maps/level2.txt","");
         button(Vector2 {390.0f,790.0f}, Vector2 {120.0f,50.0f}, GRAY, "level3", "maps/level3.txt","");
         button(Vector2 {530.0f,790.0f}, Vector2 {120.0f,50.0f}, GRAY, "level4", "maps/level4.txt","");
         button(Vector2 {670.0f,790.0f}, Vector2 {120.0f,50.0f}, GRAY, "level5", "maps/level5.txt","");
         button(Vector2 {810.0f,790.0f}, Vector2 {120.0f,50.0f}, GRAY, "level3", "maps/level6.txt","");
         
-        DrawText(TextFormat("x : %.2i", GetMouseX()), 10, 30, 20, BLACK);
-        DrawText(TextFormat("y : %.2i", GetMouseY()), 10, 60, 20, BLACK);
+        // DrawText(TextFormat("x : %.2i", GetMouseX()), 10, 30, 20, BLACK);
+        // DrawText(TextFormat("y : %.2i", GetMouseY()), 10, 60, 20, BLACK);
     EndDrawing();
 }

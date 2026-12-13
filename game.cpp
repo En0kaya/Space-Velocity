@@ -6,7 +6,9 @@
 #define RLIGHTS_IMPLEMENTATION
 #include "rlights.h"
 #include <iostream>
+#include <unordered_map>
 
+static std::unordered_map<std::string, Model> modelCache;
 void PrintMapObjects(const MapData& map) {
     std::cout << "Map: " << map.name << " | Objets (" << map.objects.size() << "):\n";
 
@@ -54,6 +56,8 @@ static float MapZ = 0.0f;
 static bool collison = false;
 
 static bool spatial = false;
+static float spatialTimer = 0.0f;
+static const float spatialDuration = 2.0f;
 
 static const float baseFOV = 45.0f;
 
@@ -65,9 +69,9 @@ bool AABB(Vector3 pos1, Vector3 pos2, float w1, float w2, float h1, float h2, fl
 
 
 
-void LoadGameAssets() {
-    ship = LoadModel("assets/models/test_ship.obj");
-    ship_texture = LoadTexture("assets/textures/test_ship.png");
+void LoadGameAssets() {    
+    ship = LoadModel("assets/models/ship.obj");
+    ship_texture = LoadTexture("assets/textures/Gradient Pallete.png");
 
     lightShader = LoadShader("assets/shaders/lighting.vs", "assets/shaders/lighting.fs");
     lightShader.locs[SHADER_LOC_VECTOR_VIEW] = GetShaderLocation(lightShader, "viewPos");
@@ -84,6 +88,8 @@ void LoadGameAssets() {
 }
 
 void UnloadGameAssets() {
+    for (auto& [name, m] : modelCache) UnloadModel(m);
+    modelCache.clear();
     UnloadModel(ship);
     UnloadTexture(ship_texture);
     UnloadShader(lightShader);
@@ -104,9 +110,25 @@ void InitGame() {
     } else {
         PrintMapObjects(currentMap);
     }
+    
+    for (auto& o : currentMap.objects) {
+        if (o.type == MODEL && !modelCache.count(o.model)) {
+            Model m = LoadModel(("assets/models/" + o.model + ".obj").c_str());
+            Texture2D t = LoadTexture("assets/textures/Gradiant Palette.png");
+            if (m.materialCount > 0) {
+                m.materials[0].maps[MATERIAL_MAP_ALBEDO].texture = t;
+                m.materials[0].shader = lightShader;
+            }
+            modelCache[o.model] = m;
+        }
+    }
+    
     MapZ = 0.0f;
     
     collison = false;
+    
+    spatial = false;
+    spatialTimer = 0.0f;
     
     for (auto& o : currentMap.objects) o.used = false;
 }
@@ -120,8 +142,8 @@ void SetupGame() {
 
 
 void wall(const MapData& map) {
-    for (size_t i = 0; i < map.objects.size(); ++i) {
-        const auto& obj = map.objects[i];
+    for (size_t i = map.objects.size(); i > 0; --i) {
+        const auto& obj = map.objects[i-1];
         float relZ = obj.z - MapZ;
         if (obj.type == WALL) {
             if (relZ > -20.0f && relZ < 750.0f) {
@@ -144,8 +166,15 @@ void wall(const MapData& map) {
                 DrawCubeWires(wall_pos, obj.w, obj.h, obj.d, currentMap.lines);
                 
                 if (AABB(wall_pos, shipPos, obj.w, 1.75f, obj.h, 1.5f, obj.d, 2.0f)) {
-                    TraceLog(LOG_INFO, "COLLISION !");
+                    spatial = true;
+                    spatialTimer = spatialDuration;
                 }
+            }
+        }
+        if (obj.type == MODEL) {
+            if (relZ > -20.0f && relZ < 750.0f) {
+                Vector3 pos = { obj.x, obj.y, -relZ };
+                DrawModelEx(modelCache[obj.model], pos, {0,1,0}, 180.0f, {obj.w, obj.w, obj.w}, WHITE);
             }
         }
     }
@@ -163,16 +192,18 @@ void UpdateAndDrawGame(Scene& currentScene, float dt) {
     if (IsKeyDown(KEY_W) || IsKeyDown(KEY_UP))    input.y += 1.0f;
     if (IsKeyDown(KEY_S) || IsKeyDown(KEY_DOWN))  input.y -= 1.0f;
     
-    if (IsKeyDown(KEY_E)) {
-        spatial = true;
-    } else {
-        spatial = false;
-    }
-    
     if (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_SPACE)) {
         roadSpeed += shipAcceleration * dt; 
     } else {
         roadSpeed = Lerp(roadSpeed, min_roadSpeed, 1.75f * dt); 
+    }
+    
+    if (spatial) {
+        spatialTimer -= dt;
+        if (spatialTimer <= 0.0f) {
+            spatial = false;
+            spatialTimer = 0.0f;
+        }
     }
     
     if (spatial == true){
@@ -195,7 +226,7 @@ void UpdateAndDrawGame(Scene& currentScene, float dt) {
 
     // 2. Soft borders 
     if (shipPos.x > 6.7f || shipPos.x < -6.7f) {
-        shipPos.x = Clamp(shipPos.x, -6.7f, 6.7f);
+        shipPos.x = Clamp(shipPos.x, -6.7f, 6.7f);  
         velocity.x *= 0.2f;
     }
     if (shipPos.y > 3.75f || shipPos.y < -1.0f) {
