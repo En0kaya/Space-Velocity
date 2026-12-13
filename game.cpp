@@ -34,6 +34,8 @@ static Light light = { 0 };
 
 static MapData currentMap;
 
+static float runTime = 0.0f;
+
 static Camera3D camera = { 0 };
 static Vector3 shipPos = { 0.0f, -1.25f, -5.0f };
 static Vector2 velocity = { 0.0f, 0.0f };
@@ -130,6 +132,8 @@ void InitGame() {
     spatial = false;
     spatialTimer = 0.0f;
     
+    runTime = 0.0f;
+    
     for (auto& o : currentMap.objects) o.used = false;
 }
 
@@ -182,6 +186,17 @@ void wall(const MapData& map) {
 
 
 void UpdateAndDrawGame(Scene& currentScene, float dt) {
+    
+    runTime += dt;
+
+    if (MapZ > currentMap.length) {
+        int idx = GetMapIndex(currentSave.CurrentMap);
+        if (idx >= 0 && (currentSave.bestTimes[idx] == 0.0f || runTime < currentSave.bestTimes[idx])) {
+            currentSave.bestTimes[idx] = runTime;
+            WriteSave();
+        }
+        currentScene = MAPSELECTOR;
+    }
     
     if (MapZ > currentMap.length) currentScene=MAPSELECTOR;
     
@@ -297,6 +312,7 @@ void UpdateAndDrawGame(Scene& currentScene, float dt) {
         }
         DrawText(TextFormat("MapZ : %.2f", MapZ), 10, 30, 20, BLACK);
         DrawText(TextFormat("Placeholder Models", MapZ), 850, 10, 20, BLACK);
+        DrawText(TextFormat("%02d:%05.2f", (int)runTime / 60, fmodf(runTime, 60.0f)), 10, 60, 20, BLACK);
         
         DrawFPS(10, 10);
     EndDrawing();

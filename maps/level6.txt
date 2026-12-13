@@ -1,0 +1,25 @@
+# map generee par map_editor
+length 1200
+color_ground 255 255 255
+color_lines 0 0 0
+color_sky 27 224 255
+color_environment1 255 255 255
+color_environment2 0 0 0
+color_ring 0 118 255
+
+ring -0 2 32 14.25 13.25 1 none
+wall -1.75 2 82 10 11.5 1 none
+wall 1.75 2 164.75 10 11.5 1 none
+wall -1.75 2 247.75 10 11.5 1 none
+wall 1.75 2 349.75 10 11.5 1 none
+ring -0 2 370.25 14.25 13.25 1 none
+wall -2 2 460 10 11.5 1 none
+wall 2.25 2 559.25 10 11.5 1 none
+wall -1 2 662.5 10.75 11.5 1 none
+ring -0 2 743.5 14.25 13.25 1 none
+wall 1.75 2 765.75 10.75 11.5 1 none
+wall -1 2 863.25 10.75 11.5 1 none
+ring -0 2 957.75 14.25 13.25 1 none
+wall 1 2 974.25 10.75 11.5 1 none
+wall -1.5 2 1091.25 10.75 11.5 1 none
+wall 1.75 2 1196.75 10.75 11.5 1 none

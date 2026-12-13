@@ -1,5 +1,6 @@
 #include "save_system.h"
 #include <cstring>
+#include <cstdlib>
 
 SaveData currentSave = { 100.0f, 50.0f, 20.0f, "maps/level1.txt"};
 const char *saveFileName = "savegame.dat";
@@ -36,4 +37,11 @@ bool ReadSave() {
 
 void WriteSave() {
     SaveGame(saveFileName, currentSave);
+}
+
+int GetMapIndex(const char *path) {
+    const char *p = strstr(path, "level");
+    if (!p) return -1;
+    int n = atoi(p + 5);
+    return (n >= 1 && n <= MAP_COUNT) ? n - 1 : -1;
 }

@@ -31,7 +31,7 @@ void UpdateAndDrawMenu(Scene& currentScene) {
             DrawTexture(background, 0, 0, WHITE);
         }
 
-        DrawText("Tutorial :\nSPACE or LEFT SHIFT : Acceleration\nZQSD : Movement\n\nthere is two type of obstacle :\nWALL : kill when touch (generally the same color than the ground)\nRING : semi transparent, offer a speed boost, in rare case they\n can be a trap.", 1080, 160,20,BLACK);
+        DrawText("Tutorial :\nSPACE or LEFT SHIFT : Acceleration\nZQSD : Movement\n\nthere is two type of obstacle :\nWALL : kill when touch (generally the same color than the ground)\nRING : semi transparent, offer a speed boost, in rare case they \ncan be a trap.\"\n\nAnd there is a stopwatch.", 1080, 160,20,BLACK);
         DrawText("Space Velocity", 100, 150, 50, BLACK);
         DrawText("Press ENTER to play", 100, 230, 25, DARKGRAY);
     EndDrawing();

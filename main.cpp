@@ -13,6 +13,10 @@ int main() {
     InitAudioDevice();
     LoadGameAssets();
     LoadAudio();
+    Image icon = LoadImage("assets/textures/logo.png");
+    ImageFormat(&icon, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+    SetWindowIcon(icon);
+    UnloadImage(icon);
     SetTargetFPS(120);
 
     Scene currentScene = MENU;
